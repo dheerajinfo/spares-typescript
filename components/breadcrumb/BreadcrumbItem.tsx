@@ -1,5 +1,4 @@
-import React from "react"
-import { cn } from "@/utils/cn"
+import { cn } from "@/utils/cn";
 
 interface BreadcrumbItemProps
   extends React.HTMLAttributes<HTMLLIElement> {
@@ -15,4 +14,4 @@ function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps) {
   )
 }
 
-export default BreadcrumbItem
+export default BreadcrumbItem;

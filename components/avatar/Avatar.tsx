@@ -1,34 +1,52 @@
-import React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/utils/cn"
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/utils/cn";
 
 const avatarVariants = cva(
-  "relative flex shrink-0 overflow-hidden rounded-full items-center justify-center bg-neutral-000",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-neutral-000 text-neutral-700 select-none",
   {
     variants: {
       size: {
-        sm: "w-6 h-6 text-xs font-normal",   
-        md: "w-9 h-9 text-sm font-normal",   
-        lg: "w-12 h-12 text-tiny font-normal", 
+        sm: "h-6 w-6 text-xs",
+        md: "h-9 w-9 text-sm",
+        lg: "h-12 w-12 text-base",
       },
     },
     defaultVariants: {
       size: "md",
     },
   }
-)
+);
 
-interface AvatarProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof avatarVariants> {}
+type AvatarProps =
+  React.HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof avatarVariants>;
 
-function Avatar({ className, size, ...props }: AvatarProps) {
-  return (
-    <div
-      className={cn(avatarVariants({ size }), className)}
-      {...props}
-    />
-  )
-}
+const Avatar = React.forwardRef<
+  HTMLDivElement,
+  AvatarProps
+>(
+  (
+    {
+      className,
+      size,
+      ...props
+    }: AvatarProps,
+    ref: React.ForwardedRef<HTMLDivElement>
+  ) => {
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          avatarVariants({ size }),
+          className
+        )}
+        {...props}
+      />
+    );
+  }
+);
 
-export default Avatar
+Avatar.displayName = "Avatar";
+
+export default Avatar;

@@ -1,9 +1,9 @@
-import React from "react"
-import { cn } from "@/utils/cn"
+import { type ReactNode } from "react";
+import { cn } from "@/utils/cn";
 
 interface BreadcrumbSeparatorProps
   extends React.HTMLAttributes<HTMLSpanElement> {
-  children?: React.ReactNode
+  children?: ReactNode;
 }
 
 function BreadcrumbSeparator({
@@ -14,12 +14,13 @@ function BreadcrumbSeparator({
   return (
     <span
       role="presentation"
+      aria-hidden="true"
       className={cn("mx-2 text-neutral-400", className)}
       {...props}
     >
       {children}
     </span>
-  )
+  );
 }
 
-export default BreadcrumbSeparator
+export default BreadcrumbSeparator;

@@ -1,15 +1,25 @@
-import React from 'react'
-import { cn } from '@/utils/cn'
+import { type ReactNode } from "react";
+import { cn } from "@/utils/cn";
 
-interface AccordionContentProps {
-  children: React.ReactNode;
+type AccordionContentProps = {
+  children: ReactNode;
   className?: string;
-}
+};
 
-function AccordionContent({children, className}: AccordionContentProps) {
+function AccordionContent({
+  children,
+  className,
+}: AccordionContentProps) {
   return (
-    <p className={cn("text-base font-normal", className)}>{children}</p>
-  )
+    <div
+      className={cn(
+        "text-base font-normal",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
-export default AccordionContent
+export default AccordionContent;

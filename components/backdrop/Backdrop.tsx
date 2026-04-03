@@ -1,15 +1,15 @@
-import React from "react";
 import { cn } from "@/utils/cn";
 
-interface BackdropProps {
+type BackdropProps = {
   className?: string;
-}
+};
 
 function Backdrop({ className }: BackdropProps) {
   return (
     <div
+      aria-hidden="true"
       className={cn(
-        "fixed inset-0 bg-neutral-000/70 backdrop-blur-sm z-40",
+        "fixed inset-0 z-40 bg-black/70 backdrop-blur-sm",
         className
       )}
     />

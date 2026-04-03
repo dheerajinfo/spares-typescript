@@ -1,6 +1,5 @@
-import React from "react"
-import { Link, type LinkProps } from "react-router-dom"
-import { cn } from "@/utils/cn"
+import { Link, type LinkProps } from "react-router-dom";
+import { cn } from "@/utils/cn";
 
 interface BreadcrumbLinkProps extends LinkProps {
   className?: string
@@ -15,7 +14,7 @@ function BreadcrumbLink({ className, ...props }: BreadcrumbLinkProps) {
       )}
       {...props}
     />
-  )
+  );
 }
 
-export default BreadcrumbLink
+export default BreadcrumbLink;

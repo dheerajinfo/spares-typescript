@@ -1,23 +1,41 @@
-import React, { useState } from "react"
-import { cn } from "@/utils/cn"
+import * as React from "react";
+import { cn } from "@/utils/cn";
 
-interface AvatarImageProps
-  extends React.ImgHTMLAttributes<HTMLImageElement> {
-    className?: "string";
+type AvatarImageProps =
+  React.ImgHTMLAttributes<HTMLImageElement>;
+
+const AvatarImage = React.forwardRef<
+  HTMLImageElement,
+  AvatarImageProps
+>(
+  (
+    {
+      className,
+      alt = "Avatar",
+      ...props
+    }: AvatarImageProps,
+    ref: React.ForwardedRef<HTMLImageElement>
+  ) => {
+    const [hasError, setHasError] =
+      React.useState(false);
+
+    if (hasError) return null;
+
+    return (
+      <img
+        ref={ref}
+        alt={alt}
+        className={cn(
+          "h-full w-full object-cover",
+          className
+        )}
+        onError={() => setHasError(true)}
+        {...props}
+      />
+    );
   }
+);
 
-function AvatarImage({ className, ...props }: AvatarImageProps) {
-  const [error, setError] = useState(false)
+AvatarImage.displayName = "AvatarImage";
 
-  if (error) return null
-
-  return (
-    <img
-      className={cn("aspect-square h-full w-full object-cover", className)}
-      onError={() => setError(true)}
-      {...props}
-    />
-  )
-}
-
-export default AvatarImage
+export default AvatarImage;

@@ -1,17 +1,20 @@
-import React from 'react'
-import { cn } from '@/utils/cn'
+import { type ReactNode } from "react";
+import { cn } from "@/utils/cn";
 
-interface AccordionProps {
-  children: React.ReactNode;    
+type AccordionProps = {
+  children: ReactNode;
   className?: string;
-}
+};
 
-function Accordion({children, className}: AccordionProps) {
+function Accordion({
+  children,
+  className,
+}: AccordionProps) {
   return (
-    <div className={cn(className)}>
+    <div className={cn("w-full", className)}>
       {children}
     </div>
-  )
+  );
 }
 
-export default Accordion
+export default Accordion;
