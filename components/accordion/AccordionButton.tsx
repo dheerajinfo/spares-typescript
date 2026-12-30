@@ -47,7 +47,7 @@ function AccordionButton({
       onClick={onClick}
       aria-expanded={isOpen}
       className={cn(
-        "flex w-full items-center justify-between text-base font-normal tracking-wide",
+        "flex w-full items-center justify-between text-base font-normal tracking-wide cursor-pointer",
         className
       )}
     >

@@ -25,7 +25,7 @@ export function Dropdown({ children, open, setOpen, className }: DropdownProps) 
   }, [open, setOpen]);
 
   return (
-    <div ref={dropdownRef} className={cn("relative", className)}>
+    <div ref={dropdownRef} className={cn("relative inline-block", className)}>
       {children}
     </div>
   );

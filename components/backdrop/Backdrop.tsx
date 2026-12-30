@@ -1,15 +1,17 @@
+import React from "react";
 import { cn } from "@/utils/cn";
 
-type BackdropProps = {
+interface BackdropProps {
   className?: string;
-};
+  onClick?: React.MouseEventHandler<HTMLDivElement>;
+}
 
-function Backdrop({ className }: BackdropProps) {
+function Backdrop({ className, onClick }: BackdropProps) {
   return (
     <div
-      aria-hidden="true"
+      onClick={onClick}
       className={cn(
-        "fixed inset-0 z-40 bg-black/70 backdrop-blur-sm",
+        "fixed inset-0 bg-neutral-000/70 backdrop-blur-none z-40",
         className
       )}
     />

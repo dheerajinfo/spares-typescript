@@ -3,24 +3,13 @@ import { cn } from "@/utils/cn";
 
 type InlineProps = {
   children: ReactNode;
-  gap?: string;
-  className?: string;
-};
+  className?: string; 
+}; 
 
-function Inline({
-  children,
-  gap = "gap-4",
-  className,
-}: InlineProps) {
+function Inline({children, className}: InlineProps) {
   return (
-    <div
-      className={cn(
-        "flex flex-row flex-nowrap items-center",
-        gap,
-        className
-      )}
-    >
-      {children}
+    <div className={cn("flex flex-row items-center gap-3", className)}>
+        {children}
     </div>
   );
 }

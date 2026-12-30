@@ -10,7 +10,7 @@ export function DropdownPanel({ children, className }: DropdownPanelProps) {
     <div
       role="menu"
       className={cn(
-        "absolute mt-2 min-w-[8rem] bg-white shadow-lg flex flex-col gap-2 text-sm z-50 rounded-md p-2",
+        "absolute mt-2 min-w-32 bg-white shadow-lg flex flex-col gap-2 text-sm z-50 rounded-md p-2",
         className
       )}
     >

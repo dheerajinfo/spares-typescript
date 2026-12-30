@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const applinkVariants = cva(
-  "transition-colors duration-300",
+  "flex items-center gap-3 whitespace-nowrap transition-colors duration-300",
   {
     variants: {
       variant: {
