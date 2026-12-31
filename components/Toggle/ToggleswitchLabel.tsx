@@ -1,20 +1,16 @@
 import type { ReactNode } from "react";
 import { cn } from "@/utils/cn";
 
-type ToggleswitchLabelProps = {
+type ToggleSwitchLabelProps = {
   children?: ReactNode;
   className?: string;
 };
 
-function ToggleswitchLabel({
+function ToggleSwitchLabel({
   children,
   className,
-}: ToggleswitchLabelProps) {
-  return (
-    <p className={cn(className)}>
-      {children}
-    </p>
-  );
+}: ToggleSwitchLabelProps) {
+  return <p className={cn(className)}>{children}</p>;
 }
 
-export default ToggleswitchLabel;
+export default ToggleSwitchLabel;

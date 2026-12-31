@@ -24,7 +24,7 @@ const inputVariants = cva(
   }
 );
 
-type InputProps = React.InputHTMLAttributes<HTMLInputElement> &
+type InputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> &
   VariantProps<typeof inputVariants> & {
     label?: string;
     labelClassName?: string;

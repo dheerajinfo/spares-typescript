@@ -11,6 +11,7 @@ interface AttachmentProps {
   size?: number;
   content?: ReactNode;
   action?: ReactNode;
+  onRemove?: () => void;
   status?: "uploading" | "complete";
   uploaded?: number;
   total?: number;
@@ -40,6 +41,7 @@ function Attachment({
   size,
   content,
   action,
+  onRemove,
   status = "complete",
   uploaded = 0,
   total = 0,
@@ -60,6 +62,33 @@ function Attachment({
       : `${percentage}% uploaded`;
 
   const isUploading = status === "uploading";
+
+  const actionNode =
+    action ??
+    (onRemove ? (
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label="Remove attachment"
+        className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 4L10 10M4 10L10 4"
+            strokeWidth="1"
+            strokeLinecap="round"
+            stroke="currentColor"
+          />
+        </svg>
+      </button>
+    ) : null);
 
   if (type === "image") {
     return (
@@ -84,7 +113,7 @@ function Attachment({
             </div>
           )}
 
-          {action && <div className="absolute right-2 top-2">{action}</div>}
+          {actionNode && <div className="absolute right-2 top-2">{actionNode}</div>}
         </div>
 
         <div className="mt-2 min-w-0">
@@ -171,7 +200,7 @@ function Attachment({
         )}
       </div>
 
-      {action && <div className="shrink-0">{action}</div>}
+      {actionNode && <div className="shrink-0">{actionNode}</div>}
     </div>
   );
 }

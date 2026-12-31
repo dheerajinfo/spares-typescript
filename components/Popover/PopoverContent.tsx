@@ -6,15 +6,12 @@ type PopoverContentProps = {
   className?: string;
 };
 
-function PopoverContent({
-  children,
-  className,
-}: PopoverContentProps) {
+function PopoverContent({ children, className }: PopoverContentProps) {
   return (
     <div
       className={cn(
-        "h-fit flex flex-col justify-start items-start gap-4 text-sm z-50 rounded-4 border border-white/10",
-        className
+        "absolute bottom-10 h-fit flex flex-col justify-start items-start gap-4 text-sm z-50 rounded-4 border border-white/10",
+        className,
       )}
     >
       {children}
